@@ -28,10 +28,9 @@
   //   // matches: ["https://www.plasmo.com/*"]
   // };
 
-  // postbotYC: open local editor instead of cloud
+  // postbotYC: open local editor tab page
   onMounted(() => {
-    const editorUrl = chrome.runtime.getURL('src/editor/index.html');
-    chrome.tabs.create({ url: editorUrl });
+    chrome.tabs.create({ url: chrome.runtime.getURL('tabs/editor.html') });
   });
 
 </script>

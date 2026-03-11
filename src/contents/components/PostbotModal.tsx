@@ -76,8 +76,8 @@ export default defineComponent({
         data: contentData.value,
       });
 
-      // Open local editor page (bundled with extension)
-      const editorUrl = chrome.runtime.getURL('src/editor/index.html');
+      // Open local editor page (Plasmo tabs page)
+      const editorUrl = chrome.runtime.getURL('tabs/editor.html');
       window.open(editorUrl, '_blank');
 
       state.isModalVisible = false;
