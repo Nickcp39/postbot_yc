@@ -24,7 +24,7 @@ import { getPlatforms } from "~media/platform";
 import { getMetaInfoList } from "~media/meta";
 import { windowPublish } from "~media/publisher";
 
-import { isLoginApi } from "~api/media/user.api";
+// postbotYC: cloud login removed
 
 export const handleMessage = async (request, sender, sendResponse) => {
     let message = {};
@@ -125,10 +125,9 @@ export const handleMessage = async (request, sender, sendResponse) => {
                 });
             break;
         case 'checkLogin':
-            const res = await isLoginApi({});
-            console.debug('res', res);
+            // postbotYC: always return logged in
             sendResponse({
-                isLogin: res?.data?.login,
+                isLogin: true,
             });
             break;
         default:

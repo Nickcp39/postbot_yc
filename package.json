@@ -1,9 +1,9 @@
 {
-  "name": "PostBot",
-  "displayName": "PostBot 内容同步助手",
-  "version": "1.1.13",
-  "description": "PostBot 内容同步助手",
-  "author": "GitCoffee Team @GitCoffee",
+  "name": "postbotYC",
+  "displayName": "postbotYC - 本地多平台发布",
+  "version": "2.0.0",
+  "description": "postbotYC - 纯本地多平台内容同步发布工具 (基于PostBot改造，去除云端依赖)",
+  "author": "YC (based on GitCoffee PostBot)",
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",

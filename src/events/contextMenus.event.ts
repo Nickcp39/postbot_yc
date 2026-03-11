@@ -14,45 +14,32 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// postbotYC: cloud login check removed
 import { getSelectionContent } from "~utils/content";
-
-import { isLoginApi } from "~api/media/user.api";
 
 export const initContextMenusEvent = () => {
 
   chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
       id: "syncMenuItem",
-      title: "提取内容并同步",
-      contexts: ["all"], // 你可以限制菜单项显示的上下文
+      title: "postbotYC - 提取内容并同步",
+      contexts: ["all"],
     });
   });
 
   chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId === "syncMenuItem") {
-      // 在这里处理菜单项被点击时的操作
-      console.log("提取内容并同步 菜单项被点击");
-
+      console.log("[postbotYC] 提取内容并同步");
       handelSyncData(info, tab);
-
     }
   });
 
   const handelSyncData = async (info, tab) => {
-
-    const res = await isLoginApi({});
-    console.log('res', res);
-    if (!res?.data?.login) {
-      chrome.tabs.sendMessage(tab.id, { action: "doLogin" }, (response) => {
-        console.log(response.data);  // 在这里处理返回的数据
-      });
-      return;
-    }
-
+    // postbotYC: no login check needed, directly sync
     const url = info.linkUrl || info.frameUrl || info.pageUrl;
 
     chrome.tabs.sendMessage(tab.id, { action: "previewContent", tabTitle: tab.title, tabUrl: url }, (response) => {
-      console.log(response.content);  // 在这里处理返回的网页内容
+      console.log(response.content);
     });
   }
 }

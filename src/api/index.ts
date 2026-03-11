@@ -13,41 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { getTrustedDomains, setTrustedDomains } from "~stores"
-
-import { isLoginApi } from "./media/user.api";
-
-import { listingApi } from "./media/platform.api";
-
-import { updateApi } from "./media/client.api";
-
+// postbotYC: Cloud dependencies removed - fully local version
 import { state } from "~contents/components/postbot.data";
 
-const intervalTime: number = 1000 * 30;
-
- const initDefaultTrustedDomains = async() => {
-    const trustedDomains = await getTrustedDomains();
-    if (!trustedDomains) {
-      await setTrustedDomains([
-        {
-          id: crypto.randomUUID(),
-          domain: 'exmay.com',
-        },
-      ]);
-    }
-  }
-
 export const initPostBot = async() => {
-
-    initDefaultTrustedDomains();
-
-    await isLoginApi({});
-
-    const mediaPlatformList = await listingApi({});
-
-    startPostBot(intervalTime);
-}
-
-export const startPostBot = async(intervalTime: number) => {    
-    updateApi({});
+    console.log('[postbotYC] Initialized - local mode, no cloud dependencies');
 }

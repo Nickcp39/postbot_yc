@@ -26,15 +26,13 @@ export const config: PlasmoCSConfig = {
   // matches: ["https://www.plasmo.com/*"]
 }
 
-console.log(
-  "Live now; make now always the most precious time. Now will never come again."
-)
+console.log('[postbotYC] Starting local-only multi-platform publisher...');
 
 initPostBot();
 
 initEvents();
 
-console.log('PostBot chrome.runtime.onMessage.addListener');
+console.log('[postbotYC] chrome.runtime.onMessage.addListener');
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   console.debug('request', request);
   console.log('addListener request.action', request.action);

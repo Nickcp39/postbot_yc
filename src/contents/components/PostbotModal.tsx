@@ -58,17 +58,9 @@ export default defineComponent({
     const content = ref('');
     const title = ref('');
 
-    // 点击按钮时打开 Modal
+    // postbotYC: bypass cloud login, always show modal
     const handleClick = () => {
-      chrome.runtime.sendMessage({ type: 'request', action: 'checkLogin' }, (response) => {
-        console.log('response', response);
-        if (response.isLogin) {
-          state.isModalVisible = true;
-        } else {
-          window.open(`${getPostBotBaseUrl()}/exmay/postbot/media/publish`, '_blank');
-        }
-      });
-
+      state.isModalVisible = true;
     }
 
     // 关闭 Modal
@@ -76,21 +68,17 @@ export default defineComponent({
       state.isModalVisible = false
     }
 
+    // postbotYC: sync data and open local editor instead of cloud
     const onOk = () => {
-
       chrome.runtime.sendMessage({
         type: 'request',
         action: POSTBOT_ACTION.PUBLISH_SYNC_DATA,
         data: contentData.value,
       });
 
-      const newWindow = window.open(`${getPostBotBaseUrl()}/exmay/postbot/media/publish`, '_blank');
-      if (newWindow) {
-        newWindow.onload = () => {
-          console.log('同步数据');
-          contentData.value = null;
-        }
-      }
+      // Open local editor page (bundled with extension)
+      const editorUrl = chrome.runtime.getURL('src/editor/index.html');
+      window.open(editorUrl, '_blank');
 
       state.isModalVisible = false;
     }
@@ -172,7 +160,7 @@ export default defineComponent({
                     display: 'inline-block',
                     marginLeft: '5px',
                   }
-                }, 'PostBot内容同步助手'),
+                }, 'postbotYC'),
               ]),
               h('div', {
                 style: {

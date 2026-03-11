@@ -28,16 +28,10 @@
   //   // matches: ["https://www.plasmo.com/*"]
   // };
 
+  // postbotYC: open local editor instead of cloud
   onMounted(() => {
-    // Load explore version setting and open the appropriate URL
-    chrome.storage.local.get('exploreVersionEnabled', (result) => {
-      // Update appSettings with saved value
-      if (result.exploreVersionEnabled !== undefined) {
-        appSettings.value.exploreVersionEnabled = result.exploreVersionEnabled;
-      }
-      // Now open the URL with the correct base URL
-      chrome.tabs.create({ url: `${getPostBotBaseUrl()}/exmay/postbot/media/publish` });
-    });
+    const editorUrl = chrome.runtime.getURL('src/editor/index.html');
+    chrome.tabs.create({ url: editorUrl });
   });
 
 </script>
